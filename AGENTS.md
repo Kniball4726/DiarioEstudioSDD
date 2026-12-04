@@ -34,6 +34,8 @@ Web estática de 3 archivos (`index.html`, `styles.css`, `app.js`): "Diario de e
 - Clave de `localStorage`: `diarioDeEstudio.sesiones`. Cada sesión es `{ fecha: "AAAA-MM-DD", tema, minutos }`.
 - Regla de racha en `calcularRacha()`: cuenta días con al menos una sesión; si hoy no hay sesión pero ayer sí, la racha sigue viva; un hueco la rompe. No la simplifiques a "días desde la última sesión".
 - Racha actual vs. mejor racha: `calcularRacha()` es la racha viva que termina hoy (o ayer); `calcularMejorRacha()` es el máximo histórico de días consecutivos y no depende de hoy. No mezcles ambas reglas.
+- Total semanal en `calcularMinutosSemana()`: semana de lunes a domingo con fechas locales; suma las sesiones cuya `fecha` cae entre ambos días (incluidos).
+- Días del mes en `calcularDiasMes()`: días únicos del mes natural actual (del 1 al último) con `fecha <= hoy`; no cuenta sesiones sueltas ni fechas futuras. Se calcula al renderizar.
 - El historial se ordena en una copia por fecha descendente; el orden guardado no es el de visualización.
 - Las sesiones se pintan con `textContent`, no `innerHTML`, para evitar inyección de HTML. Mantenlo así al tocar el historial.
 - En la vista previa del navegador de OpenCode (`oc-preview:`) `localStorage` no persiste entre recargas; para probar la persistencia hay que abrir el archivo directamente con doble clic.
@@ -43,3 +45,5 @@ Web estática de 3 archivos (`index.html`, `styles.css`, `app.js`): "Diario de e
 - Sintaxis: `node --check app.js`.
 - Prueba manual: abrir `index.html`, guardar una sesión, recargar y comprobar que sigue; probar fecha de ayer y validaciones (tema vacío, minutos 0).
 - Mejor racha: registrar una secuencia antigua más larga que la actual y comprobar que se muestra; después rellenar un día que una rachas y ver que ambas suben.
+- Total semanal: comprobar que una sesión del domingo anterior y otra del lunes siguiente no suman, y que dos sesiones del mismo día sí.
+- Días del mes: comprobar que dos sesiones del mismo día cuentan una vez, que una sesión del mes anterior y otra futura no cuentan, y que el día 1 y el último del mes sí.

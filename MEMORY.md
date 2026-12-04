@@ -4,7 +4,7 @@ Memoria del proyecto entre sesiones. Máximo 50 líneas: resume o elimina lo que
 
 ## Estado actual
 
-- v1 funcionando: registrar sesiones (fecha, tema, minutos), racha actual, mejor racha (con icono de copa) e historial.
+- v1 funcionando: registrar sesiones (fecha, tema, minutos), racha actual, mejor racha (con icono de copa), total de minutos de la semana (con icono de reloj), días estudiados en el mes (con icono de calendario) e historial.
 - Datos en localStorage.
 
 ## Decisiones (y por qué)
@@ -12,11 +12,15 @@ Memoria del proyecto entre sesiones. Máximo 50 líneas: resume o elimina lo que
 - Sin backend ni dependencias: cualquiera debe poder abrirlo con doble clic.
 - Fecha editable en el formulario: permite registrar días pasados y ver crecer la racha.
 - La mejor racha se calcula desde las sesiones al renderizar (no se guarda): evita duplicar estado y se mantiene correcta al añadir días pasados.
-- Se cuentan también fechas futuras, igual que el resto del formulario; no hay reglas extra.
+- La semana empieza en lunes y termina en domingo (convención en España); el total de minutos también se calcula al renderizar.
+- El fuego y el texto "días seguidos" van en la misma fila que el número, para asociarlos directamente a la racha actual.
+- La mejor racha y el total semanal cuentan también fechas futuras; los días del mes no.
+- Los días del mes son días únicos del mes natural (del 1 al último) y excluyen fechas futuras: "he estudiado" refleja días ya transcurridos; una sesión futura contará cuando llegue su fecha.
 
 ## Aprendizaje y errores a evitar
 
 - No mezclar la racha actual (viva, termina hoy o ayer) con la mejor racha (máximo histórico).
+- Leer `.agents/skills/local-dates/SKILL.md` antes de tocar fechas, semanas o rachas.
 
 ## Próximos pasos
 

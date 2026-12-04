@@ -64,9 +64,6 @@ body {
 
 /* ===== Racha ===== */
 .racha {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   padding: 24px;
   border: none;
   background: linear-gradient(135deg, #fb923c, var(--naranja));
@@ -74,8 +71,15 @@ body {
   box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
 }
 
+.racha__principal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .racha__fuego {
-  font-size: 3.5rem;
+  font-size: 3rem;
   line-height: 1;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
 }
@@ -92,7 +96,7 @@ body {
 }
 
 .racha__texto {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 1.05rem;
   opacity: 0.95;
 }
@@ -101,13 +105,29 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   padding-top: 8px;
   font-size: 0.9rem;
   border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .racha__copa {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.racha__semana,
+.racha__mes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.racha__reloj,
+.racha__calendario {
   font-size: 1.05rem;
   line-height: 1;
 }
@@ -254,7 +274,7 @@ button:focus-visible {
   }
 
   .racha__fuego {
-    font-size: 3rem;
+    font-size: 2.6rem;
   }
 
   .racha__numero {

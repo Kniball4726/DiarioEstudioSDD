@@ -17,13 +17,23 @@
     <!-- Racha actual -->
     <section class="tarjeta racha" aria-labelledby="titulo-racha">
       <h2 class="oculto-visual" id="titulo-racha">Rachas</h2>
-      <span class="racha__fuego" role="img" aria-label="Fuego">🔥</span>
       <div class="racha__datos">
-        <p class="racha__numero" id="racha-numero">0</p>
-        <p class="racha__texto" id="racha-texto">días seguidos</p>
+        <div class="racha__principal">
+          <span class="racha__fuego" role="img" aria-label="Fuego">🔥</span>
+          <p class="racha__numero" id="racha-numero">0</p>
+          <p class="racha__texto" id="racha-texto">días seguidos</p>
+        </div>
         <p class="racha__mejor">
           <span class="racha__copa" aria-hidden="true">🏆</span>
           <span id="racha-mejor">Mejor racha: 0 días</span>
+        </p>
+        <p class="racha__semana">
+          <span class="racha__reloj" aria-hidden="true">🕒</span>
+          <span id="racha-semana">Esta semana: 0 min</span>
+        </p>
+        <p class="racha__mes">
+          <span class="racha__calendario" aria-hidden="true">📅</span>
+          <span id="racha-mes">Este mes: 0 días</span>
         </p>
       </div>
     </section>

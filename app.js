@@ -14,6 +14,8 @@ const vacio = document.getElementById("vacio");
 const rachaNumero = document.getElementById("racha-numero");
 const rachaTexto = document.getElementById("racha-texto");
 const rachaMejor = document.getElementById("racha-mejor");
+const rachaSemana = document.getElementById("racha-semana");
+const rachaMes = document.getElementById("racha-mes");
 
 // ===== Utilidades de fecha =====
 
@@ -123,6 +125,41 @@ function calcularMejorRacha(sesiones) {
   return mejorRacha;
 }
 
+// Suma los minutos de las sesiones de la semana actual (de lunes a domingo).
+function calcularMinutosSemana(sesiones) {
+  const hoy = new Date();
+  const lunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+
+  // getDay() devuelve 0 para domingo; así calculamos los días desde el lunes.
+  const diasDesdeLunes = (lunes.getDay() + 6) % 7;
+  lunes.setDate(lunes.getDate() - diasDesdeLunes);
+
+  const domingo = new Date(lunes);
+  domingo.setDate(domingo.getDate() + 6);
+
+  // Comparamos los textos "AAAA-MM-DD", que se ordenan igual que las fechas.
+  const lunesISO = fechaISO(lunes);
+  const domingoISO = fechaISO(domingo);
+
+  return sesiones
+    .filter((sesion) => sesion.fecha >= lunesISO && sesion.fecha <= domingoISO)
+    .reduce((total, sesion) => total + Number(sesion.minutos), 0);
+}
+
+// Cuenta los días únicos del mes natural actual, sin incluir fechas futuras.
+function calcularDiasMes(sesiones) {
+  const hoyISO = fechaISO(new Date());
+  const mesActual = hoyISO.slice(0, 7);
+
+  const dias = new Set(
+    sesiones
+      .map((sesion) => sesion.fecha)
+      .filter((fecha) => fecha.startsWith(mesActual) && fecha <= hoyISO)
+  );
+
+  return dias.size;
+}
+
 // ===== Dibujar la página =====
 
 function mostrarRacha(sesiones) {
@@ -132,6 +169,16 @@ function mostrarRacha(sesiones) {
 
   const mejorRacha = calcularMejorRacha(sesiones);
   rachaMejor.textContent = `Mejor racha: ${mejorRacha} ${mejorRacha === 1 ? "día" : "días"}`;
+}
+
+function mostrarMinutosSemana(sesiones) {
+  const minutos = calcularMinutosSemana(sesiones);
+  rachaSemana.textContent = `Esta semana: ${minutos.toLocaleString("es-ES")} min`;
+}
+
+function mostrarDiasMes(sesiones) {
+  const dias = calcularDiasMes(sesiones);
+  rachaMes.textContent = `Este mes: ${dias} ${dias === 1 ? "día" : "días"}`;
 }
 
 function mostrarSesiones(sesiones) {
@@ -170,6 +217,8 @@ function mostrarSesiones(sesiones) {
 function renderizar() {
   const sesiones = cargarSesiones();
   mostrarRacha(sesiones);
+  mostrarMinutosSemana(sesiones);
+  mostrarDiasMes(sesiones);
   mostrarSesiones(sesiones);
 }
 
