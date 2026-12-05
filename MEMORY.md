@@ -16,11 +16,13 @@ Memoria del proyecto entre sesiones. Máximo 50 líneas: resume o elimina lo que
 - El fuego y el texto "días seguidos" van en la misma fila que el número, para asociarlos directamente a la racha actual.
 - La mejor racha y el total semanal cuentan también fechas futuras; los días del mes no.
 - Los días del mes son días únicos del mes natural (del 1 al último) y excluyen fechas futuras: "he estudiado" refleja días ya transcurridos; una sesión futura contará cuando llegue su fecha.
+- Identidad visual de cristal oscuro (skill glass-dark-ui): fondo azul noche con resplandores ámbar, azul y violeta, tarjetas translúcidas con desenfoque, borde degradado enmascarado y acento ámbar; Georgia para títulos y cifras, Trebuchet MS para la interfaz, sin fuentes externas. Da profundidad sin romper el funcionamiento con doble clic.
 
 ## Aprendizaje y errores a evitar
 
 - No mezclar la racha actual (viva, termina hoy o ayer) con la mejor racha (máximo histórico).
 - Leer `.agents/skills/local-dates/SKILL.md` antes de tocar fechas, semanas o rachas.
+- Chrome DevTools puede abrir `file://` y conserva `localStorage` entre recargas: sirve para probar la persistencia real sin abrir el archivo a mano.
 
 ## Próximos pasos
 
