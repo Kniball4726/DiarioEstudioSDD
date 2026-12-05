@@ -6,6 +6,7 @@ Memoria del proyecto entre sesiones. Máximo 50 líneas: resume o elimina lo que
 
 - v1 funcionando: registrar sesiones (fecha, tema, minutos), racha actual, mejor racha (con icono de copa), total de minutos de la semana (con icono de reloj), días estudiados en el mes (con icono de calendario) e historial.
 - Datos en localStorage.
+- Constitución del proyecto en `docs/constitution.md` (6 principios: stack, spec/código, capas, tests, datos, idioma); `AGENTS.md` obliga a leerla al empezar.
 
 ## Decisiones (y por qué)
 

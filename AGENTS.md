@@ -2,31 +2,34 @@
 
 Web estática de 3 archivos (`index.html`, `styles.css`, `app.js`): "Diario de estudio".
 
+## Antes de empezar
+
+- Lee `docs/constitution.md`, `MEMORY.md` y, si existe, la spec activa (`specs/NNN-*/`). Los 6 principios de la constitución son innegociables.
+
 ## Stack y estructura
 
-- HTML, CSS y JavaScript puros, sin frameworks, librerias, npm, bundler ni build.
-- `index.html` (estructura), `styles.css` (estilos), `app.js` (logica y datos)
-- debe funcionar abriendo `index.html` con doble click (`file://`): nada de modulos ES (`type="module"`), `fetch` a archivos locales ni nada que requiera servidor.
+- HTML, CSS y JavaScript puros: sin frameworks, librerías, npm, bundler ni build.
+- `index.html` (estructura), `styles.css` (estilos) y `app.js` (lógica y datos).
+- Debe funcionar abriendo `index.html` con doble clic (`file://`): nada de módulos ES (`type="module"`), `fetch` a archivos locales ni nada que requiera servidor. `app.js` se carga con `<script src="app.js">` y el HTML no usa rutas absolutas.
 
-## convenciones
+## Convenciones
 
-- contexto de la interfaz en español
-- codigo simple, nombres descriptivos y comentarios solo donde aporten
-- diseño limpio y responsive; cualquier pantalla debe verse bien en el movil
+- Todo en español: textos, nombres de variables y funciones, comentarios y mensajes de error.
+- Código simple, nombres descriptivos y comentarios solo donde aporten.
+- Diseño limpio y responsive; cualquier pantalla debe verse bien en el móvil.
 
 ## Reglas del proyecto
 
-- Debe funcionar abriendo `index.html` con doble clic: sin servidor, sin instalación, sin frameworks, librerías, CDN ni build. No añadas más archivos ni dividas el JS/CSS.
-- Todos los textos de la interfaz van en español.
-- Mantén el alcance mínimo: el formulario, la racha, el historial y `localStorage`. No añadas editar, borrar, filtros ni otras funciones no pedidas.
-- El HTML no debe depender de rutas absolutas ni de módulos ES; `app.js` se carga con `<script src="app.js">`.
+- No añadas archivos a la app ni dividas `app.js`/`styles.css`; pregunta antes de crear docs, specs o tests.
+- No añadas dependencias, frameworks ni pasos de build.
+- Mantén el alcance mínimo: formulario, racha, historial y `localStorage`. No añadas editar, borrar, filtros ni otras funciones no pedidas.
+- No cambies el formato de los datos guardados (`diarioDeEstudio.sesiones`) sin preguntar.
 
 ## Memoria
 
-- al empezar lee `MEMORY.md` para conocer el estado del proyecto y las decisiones tomadas.
-- al terminar una tarea, actualizalo: estado actual, decisiones importantes (con su porque) y errores a evitar
-- Mantenlo breve (maximo 50 lineas): resume o elimina lo que ya no aporte
-- Si algo se convierte en una regla permanente, propon moverlo a `AGENTS.md` en lugar de dejarlo en la memoria.
+- Al terminar una tarea, actualiza `MEMORY.md`: estado actual, decisiones importantes (con su porqué) y errores a evitar.
+- Mantenlo breve (máximo 50 líneas): resume o elimina lo que ya no aporte.
+- Si algo se convierte en una regla permanente, propón moverlo a `AGENTS.md`.
 
 ## Detalles que no son obvios
 
@@ -43,6 +46,7 @@ Web estática de 3 archivos (`index.html`, `styles.css`, `app.js`): "Diario de e
 ## Verificación
 
 - Sintaxis: `node --check app.js`.
+- Tests: `node --test` (cuando existan archivos de test).
 - Prueba manual: abrir `index.html`, guardar una sesión, recargar y comprobar que sigue; probar fecha de ayer y validaciones (tema vacío, minutos 0).
 - Mejor racha: registrar una secuencia antigua más larga que la actual y comprobar que se muestra; después rellenar un día que una rachas y ver que ambas suben.
 - Total semanal: comprobar que una sesión del domingo anterior y otra del lunes siguiente no suman, y que dos sesiones del mismo día sí.
